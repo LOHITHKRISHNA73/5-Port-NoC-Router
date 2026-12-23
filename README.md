@@ -49,23 +49,136 @@ Each packet is 16 bits wide.
 
 ## Main Functional Blocks
 
-### 1. Adaptive FIFO Management
-Five input FIFOs buffer incoming packets. FIFO occupancy is monitored using high and low thresholds to support threshold-based buffer management and backpressure control.
+The proposed five-port NoC router consists of several interconnected RTL modules. Each module performs a specific operation, and together they provide packet buffering, destination routing, arbitration and data forwarding.
 
-### 2. XY Routing Unit
-Determines the required output direction based on destination coordinates. X direction is resolved first, followed by Y direction.
+### 1. FIFO (First-In First-Out Buffer)
 
-### 3. Round-Robin Arbitration
-Manages competing requests for the same output port using a round-robin selection policy.
+The FIFO is used to temporarily store incoming data packets before they are processed and forwarded.
 
-### 4. Grant-Hold Controller
-Maintains the selected grant when the destination output is not ready and releases it after the transfer is accepted.
+- Each input port has an associated FIFO buffer.
+- Packets are stored in the order in which they arrive.
+- Data is written when the input is valid and the FIFO is permitted to accept data.
+- Data is read when the corresponding packet has been successfully accepted by its destination output.
+- FIFO full and empty conditions are monitored to control data transfers.
 
-### 5. Five-Output Grant Controller
-Coordinates arbitration and grant selection across the five output ports.
+**Configuration:**
+- Number of FIFOs: 5
+- FIFO depth: 16 entries per input
+- Data width: 16 bits
 
-### 6. 5×5 Crossbar
-Connects selected input FIFO data to the appropriate output port.
+The FIFO buffering mechanism allows incoming packets to wait when the required output is temporarily unavailable.
+
+### 2. Threshold Controller
+
+The threshold controller monitors FIFO occupancy and generates control signals based on predefined occupancy limits.
+
+Two threshold levels are used:
+
+- **High threshold = 12:** Indicates that the FIFO occupancy has reached a high level.
+- **Low threshold = 4:** Indicates that the FIFO occupancy has decreased to a lower level.
+
+The controller uses these occupancy conditions to manage threshold-based FIFO behavior and support congestion-related backpressure control.
+
+This mechanism helps the router identify when input buffers are becoming heavily occupied and when buffer occupancy has reduced.
+
+### 3. Adaptive FIFO Management
+
+The adaptive FIFO management block combines FIFO buffering and threshold-based control.
+
+- Monitors the occupancy of the five input FIFOs.
+- Uses threshold-controller outputs to determine the buffer management state.
+- Controls whether additional data can be accepted into the input buffers.
+- Generates backpressure-related status signals when buffer conditions require it.
+- Supports independent buffering for all five input ports.
+
+By monitoring FIFO occupancy, the router can manage incoming packet traffic and avoid accepting data when the buffer cannot safely accommodate it.
+
+### 4. XY Routing Unit
+
+The routing unit determines the appropriate output port for each packet based on its destination coordinates.
+
+The packet contains destination X and Y coordinates in its header.
+
+The router follows XY dimension-order routing:
+
+1. First, the destination X coordinate is compared with the current router X coordinate.
+2. If the destination X coordinate is greater, the packet is routed East.
+3. If it is smaller, the packet is routed West.
+4. If the X coordinates match, the destination Y coordinate is compared.
+5. A greater destination Y selects North, while a smaller destination Y selects South.
+6. If both coordinates match, the packet is delivered to the Local port.
+
+This routing method resolves the horizontal direction first and then the vertical direction.
+
+### 5. Round-Robin Arbiter
+
+Multiple input FIFOs may contain packets requesting the same output port. Since an output cannot accept multiple packets simultaneously, arbitration is required.
+
+The round-robin arbiter manages these competing requests.
+
+- Examines the active requests from input ports.
+- Selects an eligible requester based on the round-robin priority.
+- Updates the priority position after a successful grant.
+- Allows competing input requests to receive service over successive arbitration opportunities.
+
+This approach helps prevent a continuously requesting input from monopolizing an output port.
+
+### 6. Five-Output Grant Controller
+
+The five-output grant controller coordinates packet selection across all five output ports.
+
+- Receives routing requests from the five input FIFOs.
+- Organizes requests according to their destination output.
+- Performs arbitration for each output.
+- Generates the corresponding grant selections.
+- Prevents an input from being allocated to conflicting output transfers during the same arbitration cycle.
+
+The controller uses a 5×5 grant matrix, representing possible connections between five input FIFOs and five output ports.
+
+### 7. Grant-Hold Controller
+
+The grant-hold controller manages the selected packet when an output is temporarily unable to accept data.
+
+It addresses the backpressure condition between the router and its receiving interface.
+
+- Captures a valid arbitration grant.
+- Maintains the selected grant while the output is not ready.
+- Keeps the selected packet available during the waiting period.
+- Releases the grant after the receiving output accepts the transfer.
+
+This ensures that an ongoing packet transfer is not interrupted merely because the destination temporarily applies backpressure.
+
+### 8. 5×5 Crossbar Switching Network
+
+The crossbar is the data-switching component of the router.
+
+It provides connections between the five input FIFO data paths and the five output ports.
+
+- Receives packet data from the input FIFO heads.
+- Uses the grant matrix to determine the selected input-to-output connections.
+- Forwards the selected packet to the corresponding output.
+- Supports multiple independent transfers when different outputs are requested by different inputs.
+- Generates output-valid signals for selected output paths.
+
+The 5×5 crossbar allows the router to perform packet switching without requiring every packet to pass through a single shared data path.
+
+### 9. Integrated Five-Port Router
+
+The top-level five-port router combines all the above functional blocks into one integrated design.
+
+Its operation follows this sequence:
+
+1. Receives packets through the five input interfaces.
+2. Stores incoming packets in their respective FIFO buffers.
+3. Monitors FIFO occupancy using threshold-based control.
+4. Determines the required output direction using the XY routing units.
+5. Sends routing requests to the five-output grant controller.
+6. Uses arbitration to resolve competing requests.
+7. Maintains grants when output backpressure occurs.
+8. Transfers selected packets through the crossbar.
+9. Removes packets from their input FIFOs after successful output acceptance.
+
+The integrated architecture provides packet buffering, routing, arbitration and switching within a single five-port NoC router.
 
 ## Verification and Simulation
 
