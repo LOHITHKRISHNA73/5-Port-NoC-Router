@@ -369,6 +369,10 @@ Five-port NoC router RTL design and functional simulation completed.
 
 **Note:** This repository contains a single five-port router design, not a complete interconnected multi-router NoC.
 
+## License
+
+This project is licensed under the MIT License. See the [LICENSE](LICENSE) file for details.
+
 ## Author
 
 **Lohith Krishna**
