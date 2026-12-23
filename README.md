@@ -8,11 +8,17 @@ The router receives data packets through five input ports, buffers incoming pack
 
 Round-robin arbitration is used to manage competing requests, while grant-hold control maintains packet selection during output backpressure.
 
-**Project scope:** RTL design, simulation and functional verification using Xilinx Vivado 2025.1. Physical FPGA implementation and hardware testing are not part of this project.
+**Project Scope:** RTL design, simulation, and functional verification using Xilinx Vivado 2025.1. Physical FPGA implementation and hardware testing are not part of this project.
 
 ## Router Architecture
 
-The router consists of five ports:
+The following diagram illustrates the architecture of the proposed five-port NoC router, including adaptive FIFO management, XY routing, arbitration, grant-hold control, and the 5×5 crossbar switching network.
+
+![Five-Port NoC Router Architecture](Simulation_Results/router_architecture.png)
+
+## Router Ports
+
+The router consists of five input ports and five corresponding output ports:
 
 - North
 - South
@@ -41,7 +47,7 @@ It is designed as a building block that can be interconnected with other routers
 
 Each packet is 16 bits wide.
 
-| Bit positions | Description |
+| Bit Positions | Description |
 |---|---|
 | [15:12] | Destination X coordinate |
 | [11:8] | Destination Y coordinate |
@@ -49,7 +55,7 @@ Each packet is 16 bits wide.
 
 ## Main Functional Blocks
 
-The proposed five-port NoC router consists of several interconnected RTL modules. Each module performs a specific operation, and together they provide packet buffering, destination routing, arbitration and data forwarding.
+The proposed five-port NoC router consists of several interconnected RTL modules. Each module performs a specific operation, and together they provide packet buffering, destination routing, arbitration, and data forwarding.
 
 ### 1. FIFO (First-In First-Out Buffer)
 
@@ -178,7 +184,7 @@ Its operation follows this sequence:
 8. Transfers selected packets through the crossbar.
 9. Removes packets from their input FIFOs after successful output acceptance.
 
-The integrated architecture provides packet buffering, routing, arbitration and switching within a single five-port NoC router.
+The integrated architecture provides packet buffering, routing, arbitration, and switching within a single five-port NoC router.
 
 ## Verification and Simulation
 
@@ -210,7 +216,7 @@ The integrated router stress test successfully transferred 60 queued packets.
 
 ### RTL Analysis
 
-The final RTL Linter reported zero violations.
+The final RTL Linter reported **zero violations**.
 
 ## Tools Used
 
@@ -251,6 +257,6 @@ Five-port NoC router RTL design and functional simulation completed.
 
 ## Author
 
-Lohith Krishna
+**Lohith Krishna**
 
 GitHub: [LOHITHKRISHNA73](https://github.com/LOHITHKRISHNA73)
