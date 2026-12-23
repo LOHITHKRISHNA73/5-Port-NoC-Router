@@ -1,0 +1,26 @@
+
+cff-version: 1.2.0
+message: "If you use this project in academic work, please cite it using the metadata below."
+title: "5-Port NoC Router with Threshold-Based Adaptive FIFO Management"
+authors:
+  - family-names: Krishna
+    given-names: Lohith
+type: software
+license: MIT
+repository-code: "https://github.com/LOHITHKRISHNA73/5-Port-NoC-Router"
+abstract: >-
+  Verilog RTL design and functional simulation of a five-port Network-on-Chip
+  router featuring threshold-based adaptive FIFO management, XY
+  dimension-order routing, round-robin arbitration, grant-hold control,
+  and a 5x5 crossbar switching network. The project focuses on RTL
+  simulation and functional verification; physical FPGA implementation
+  and hardware testing are outside its scope.
+keywords:
+  - Network-on-Chip
+  - NoC router
+  - Verilog
+  - RTL design
+  - adaptive FIFO
+  - XY routing
+  - round-robin arbitration
+  - functional simulation
