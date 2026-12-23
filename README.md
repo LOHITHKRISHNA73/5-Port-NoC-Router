@@ -59,7 +59,7 @@ The proposed five-port NoC router consists of several interconnected RTL modules
 
 ### 1. FIFO (First-In First-Out Buffer)
 
-The FIFO is used to temporarily store incoming data packets before they are processed and forwarded.
+The FIFO temporarily stores incoming data packets before they are processed and forwarded.
 
 - Each input port has an associated FIFO buffer.
 - Packets are stored in the order in which they arrive.
@@ -80,8 +80,8 @@ The threshold controller monitors FIFO occupancy and generates control signals b
 
 Two threshold levels are used:
 
-- **High threshold = 12:** Indicates that the FIFO occupancy has reached a high level.
-- **Low threshold = 4:** Indicates that the FIFO occupancy has decreased to a lower level.
+- **High threshold = 12:** Indicates that FIFO occupancy has reached a high level.
+- **Low threshold = 4:** Indicates that FIFO occupancy has decreased to a lower level.
 
 The controller uses these occupancy conditions to manage threshold-based FIFO behavior and support congestion-related backpressure control.
 
@@ -205,6 +205,30 @@ Verification includes:
 - Reset behavior.
 - Router stress testing.
 
+### Testbench Verification Summary
+
+A total of 15 Verilog testbenches were used for module-level and integrated functional verification.
+
+| No. | Testbench | Verification Purpose |
+|---:|---|---|
+| 1 | `fifo_tb` | FIFO read and write operations |
+| 2 | `threshold_controller_tb` | High and low threshold behavior |
+| 3 | `adaptive_fifo_tb` | Adaptive FIFO management |
+| 4 | `five_adaptive_fifos_tb` | Five independent adaptive FIFOs |
+| 5 | `routing_unit_tb` | XY routing decisions |
+| 6 | `round_robin_arbiter_tb` | Round-robin arbitration |
+| 7 | `grant_hold_controller_tb` | Grant retention during backpressure |
+| 8 | `five_output_grant_controller_tb` | Five-output grant allocation |
+| 9 | `crossbar_tb` | Crossbar switching operation |
+| 10 | `five_port_router_tb` | Integrated router packet forwarding |
+| 11 | `five_port_router_stress_tb` | Router stress testing |
+| 12 | `five_port_router_contention_tb` | Contention handling |
+| 13 | `five_port_router_fairness_tb` | Arbitration fairness |
+| 14 | `five_port_router_reset_tb` | Reset behavior |
+| 15 | `fsm_controller_tb` | FSM controller operation |
+
+All 15 testbenches were run, and successful simulation results were observed.
+
 ### Stress Test Result
 
 The integrated router stress test successfully transferred 60 queued packets.
@@ -217,6 +241,40 @@ The integrated router stress test successfully transferred 60 queued packets.
 ### RTL Analysis
 
 The final RTL Linter reported **zero violations**.
+
+## Simulation Results and Waveforms
+
+The following screenshots provide visual evidence of the RTL simulation and design analysis performed in Xilinx Vivado 2025.1.
+
+### 1. Five-Port Router Simulation
+
+The integrated router simulation verifies packet forwarding through the five input and output ports.
+
+![Five-Port Router Simulation](Simulation_Results/five_port_router_waveform.png)
+
+### 2. Router Stress Test
+
+The stress test verifies the router under multiple packet transfers. A total of 60 queued packets were successfully transferred, and all FIFOs were drained.
+
+![Router Stress Test](Simulation_Results/stress_test_waveform.png)
+
+### 3. Crossbar Simulation
+
+The crossbar simulation verifies packet switching between input FIFO paths and the corresponding output ports.
+
+![Crossbar Simulation](Simulation_Results/crossbar_simulation.png)
+
+### 4. RTL Linter Analysis
+
+The final RTL Linter analysis reported zero violations.
+
+![RTL Linter Results](Simulation_Results/rtl_linter_zero_violations.png)
+
+### 5. Elaborated Router Design
+
+The elaborated design provides a structural view of the integrated five-port router in Vivado.
+
+![Elaborated Router Design](Simulation_Results/elaborated_router_design.png)
 
 ## Tools Used
 
@@ -237,7 +295,12 @@ The final RTL Linter reported **zero violations**.
 │   └── Module-level and integrated testbenches
 │
 ├── Simulation_Results/
-│   └── Simulation waveforms and verification screenshots
+│   ├── router_architecture.png
+│   ├── crossbar_simulation.png
+│   ├── elaborated_router_design.png
+│   ├── five_port_router_waveform.png
+│   ├── rtl_linter_zero_violations.png
+│   └── stress_test_waveform.png
 │
 └── README.md
 ```
