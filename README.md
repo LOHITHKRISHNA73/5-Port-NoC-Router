@@ -283,6 +283,57 @@ The elaborated design provides a structural view of the integrated five-port rou
 - RTL Behavioral Simulation
 - Vivado RTL Linter
 
+## How to Run the Simulation
+
+The project can be simulated using Xilinx Vivado 2025.1.
+
+### Prerequisites
+
+- Xilinx Vivado 2025.1 installed.
+- Basic knowledge of Verilog HDL and RTL simulation.
+
+### Simulation Steps
+
+1. Clone or download this repository from GitHub.
+
+   ```bash
+   git clone https://github.com/LOHITHKRISHNA73/5-Port-NoC-Router.git
+   ```
+
+2. Open Xilinx Vivado 2025.1.
+
+3. Create a new RTL project using the Vivado New Project Wizard.
+
+4. Add the Verilog design files from the `RTL/` directory under Design Sources.
+
+5. Add the Verilog testbench files from the `Testbenches/` directory under Simulation Sources.
+
+6. Select the required testbench as the simulation top module.
+
+7. Open **Flow Navigator → Simulation → Run Simulation → Run Behavioral Simulation**.
+
+8. Observe the simulation waveform and console output to verify the functionality of the selected module.
+
+9. Repeat the process with the other testbenches to verify the individual modules and the integrated five-port router.
+
+### Expected Simulation Results
+
+The testbenches are designed to verify:
+
+- FIFO read and write functionality.
+- Threshold-based FIFO management.
+- XY routing decisions.
+- Round-robin arbitration.
+- Grant retention during output backpressure.
+- Crossbar switching.
+- Integrated five-port packet forwarding.
+- Contention, fairness, and reset behavior.
+- Router stress testing with 60 queued packets.
+
+Successful testbench execution should produce the corresponding PASS messages in the Vivado simulation console.
+
+**Note:** Select the appropriate testbench as the simulation top for each verification run. The `five_port_router` module is the integrated router design, not a testbench.
+
 ## Repository Structure
 
 ```text
