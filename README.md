@@ -334,9 +334,6 @@ Successful testbench execution should produce the corresponding PASS messages in
 
 **Note:** Select the appropriate testbench as the simulation top for each verification run. The `five_port_router` module is the integrated router design, not a testbench.
 
-## Repository Structure
-
-```text
 5-Port-NoC-Router/
 │
 ├── RTL/
@@ -353,8 +350,10 @@ Successful testbench execution should produce the corresponding PASS messages in
 │   ├── rtl_linter_zero_violations.png
 │   └── stress_test_waveform.png
 │
+├── CITATION.cff
+├── CONTRIBUTING.md
+├── LICENSE
 └── README.md
-```
 
 ## Future Scope
 
